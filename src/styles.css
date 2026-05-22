@@ -406,42 +406,49 @@ h2 {
   font-weight: 700;
 }
 
-.status-bar div {
+.status-icons {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
-.signal-dot {
-  width: 4px;
-  height: 10px;
-  border-radius: 99px;
-  background: currentColor;
-  opacity: .9;
+.cellular-icon {
+  width: 21px;
+  height: 14px;
+  fill: currentColor;
 }
 
-.signal-dot.muted {
-  opacity: .35;
+.wifi-icon {
+  width: 19px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.battery {
-  width: 22px;
-  height: 11px;
-  margin-left: 4px;
-  border: 1.5px solid currentColor;
-  border-radius: 4px;
-  position: relative;
+.wifi-icon circle {
+  fill: currentColor;
+  stroke: 0;
 }
 
-.battery::after {
-  content: "";
-  position: absolute;
-  right: 2px;
-  top: 2px;
-  width: 12px;
-  height: 5px;
-  border-radius: 2px;
-  background: currentColor;
+.battery-icon {
+  width: 29px;
+  height: 14px;
+}
+
+.battery-icon rect:first-child,
+.battery-icon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.battery-icon rect:last-child {
+  fill: currentColor;
+  stroke: 0;
 }
 
 .screen-content {
@@ -1714,7 +1721,7 @@ button.screen-header-icon {
   flex-direction: column;
   justify-content: flex-start;
   gap: 11px;
-  padding: 2px 0 6px;
+  padding: 2px 0 66px;
   overflow: hidden;
 }
 
@@ -1724,6 +1731,12 @@ button.screen-header-icon {
 
 .session-chat-feed .agent-bubble p {
   font-size: 12px;
+}
+
+.session-chat-compose {
+  left: 13px;
+  right: 13px;
+  bottom: 17px;
 }
 
 .approvals-layer {

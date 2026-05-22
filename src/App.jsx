@@ -819,6 +819,7 @@ function PhoneMockup({ variant, theme, copy, scale = "normal" }) {
             onClose={() => setSettingsOpen(false)}
           />
           <SessionChatSheet
+            copy={copy}
             session={sessionChat}
             onClose={() => setSessionChat(null)}
           />
@@ -839,11 +840,23 @@ function StatusBar() {
   return (
     <div className="status-bar">
       <span>9:41</span>
-      <div>
-        <span className="signal-dot" />
-        <span className="signal-dot" />
-        <span className="signal-dot muted" />
-        <span className="battery" />
+      <div className="status-icons" aria-hidden="true">
+        <svg className="cellular-icon" viewBox="0 0 21 14">
+          <rect x="1" y="8.5" width="3.2" height="4.5" rx="1.6" />
+          <rect x="6.1" y="6" width="3.2" height="7" rx="1.6" />
+          <rect x="11.2" y="3.3" width="3.2" height="9.7" rx="1.6" />
+          <rect x="16.3" y="1" width="3.2" height="12" rx="1.6" />
+        </svg>
+        <svg className="wifi-icon" viewBox="0 0 19 14">
+          <path d="M2.1 5.2C6.1 1.8 12.9 1.8 16.9 5.2" />
+          <path d="M5.2 8.2C7.5 6.35 11.5 6.35 13.8 8.2" />
+          <circle cx="9.5" cy="11.1" r="1.12" />
+        </svg>
+        <svg className="battery-icon" viewBox="0 0 29 14">
+          <rect x="1" y="1.7" width="23.3" height="10.6" rx="3.2" />
+          <path d="M26.1 5.1v3.8" />
+          <rect x="4.1" y="4.2" width="17.1" height="5.6" rx="1.8" />
+        </svg>
       </div>
     </div>
   );
@@ -1032,11 +1045,11 @@ function MemoryScreen({ copy, variant }) {
   );
 }
 
-function ComposerBar({ copy, elevated = false }) {
+function ComposerBar({ copy, elevated = false, className = "" }) {
   const screen = copy.agentPage;
 
   return (
-    <div className={`agent-compose ${elevated ? "agent-compose-empty" : ""}`}>
+    <div className={`agent-compose ${elevated ? "agent-compose-empty" : ""} ${className}`}>
       <Plus size={15} />
       <span>{screen.composer}</span>
       <Mic size={15} />
@@ -1221,7 +1234,7 @@ function SettingsSheet({ open, copy, onClose }) {
   );
 }
 
-function SessionChatSheet({ session, onClose }) {
+function SessionChatSheet({ copy, session, onClose }) {
   return (
     <AnimatePresence>
       {session && (
@@ -1265,6 +1278,7 @@ function SessionChatSheet({ session, onClose }) {
                 </motion.div>
               ))}
             </div>
+            <ComposerBar copy={copy} className="session-chat-compose" />
           </motion.section>
         </motion.div>
       )}

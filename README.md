@@ -111,11 +111,10 @@ This project is configured for GitHub Pages with relative asset paths.
 To publish:
 
 1. Create a new GitHub repository.
-2. Build the site with `npm run build`.
-3. Copy the generated `dist` output into the repository's `docs` folder.
-4. Go to `Settings` -> `Pages`.
-5. Choose `Deploy from a branch`.
-6. Select the `main` branch and `/docs`.
+2. Upload the contents inside the `dist` folder to the repository root.
+3. Go to `Settings` -> `Pages`.
+4. Choose `Deploy from a branch`.
+5. Select the `main` branch and `/root`.
 
 GitHub will generate a public link like:
 
